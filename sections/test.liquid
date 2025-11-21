@@ -1,0 +1,30 @@
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div class="section page-width-content color-{{ section.settings.color_scheme }}">
+  <div id="hello-root"></div>
+</div>
+
+<script
+  src="{{ 'hello.js' | asset_url }}"
+  type="module"
+  defer
+></script>
+
+{% schema %}
+{
+  "name": "Test Section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Test",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

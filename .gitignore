@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+*.log
+.env
+.env.local
+
+# Build outputs - các file này sẽ được build
+# assets/tailwind.css
+# assets/hello.js
+
+# Source files cho React - có thể ignore nếu muốn
+# src/

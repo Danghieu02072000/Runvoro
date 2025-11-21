@@ -1,0 +1,35 @@
+<!-- sections/test-2.liquid -->
+<div id="test2-root" class="test-2-section"></div>
+
+{%- comment -%}
+Include the compiled asset produced by Vite. The build emits `test2.js` into `assets/`.
+{%- endcomment -%}
+
+{%- comment -%}
+Vite may emit a shared client/runtime script (client-*.js). Include it first if present in assets.
+Replace the filename below with the generated runtime filename if needed.
+{%- endcomment -%}
+
+<script src="{{ 'client.js' | asset_url }}" defer></script>
+<script src="{{ 'test2-entry.js' | asset_url }}" defer></script>
+
+
+{% schema %}
+{
+  "name": "Test 1 Section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Test 2",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

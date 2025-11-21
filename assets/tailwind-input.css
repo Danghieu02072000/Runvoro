@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Tailwind utilities có thể được thêm vào đây */
+@layer utilities {
+  /* Ví dụ: custom utilities nếu cần */
+}

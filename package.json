@@ -1,0 +1,52 @@
+{
+  "name": "runvoro-theme",
+  "version": "1.0.0",
+  "description": "Horizon theme with Tailwind CSS integration",
+  "scripts": {
+    "dev": "npm run dev:tailwind & npm run dev:react",
+    "dev:tailwind": "tailwindcss -i ./assets/tailwind-input.css -o ./assets/tailwind.css --watch",
+    "dev:react": "vite build --watch --mode development",
+    "build": "npm run build:tailwind && npm run build:react",
+    "build:tailwind": "tailwindcss -i ./assets/tailwind-input.css -o ./assets/tailwind.css --minify",
+    "build:react": "rm -f assets/hello.js && vite build",
+    "build:react:each": "node scripts/build-each-entry.js",
+    "dev:react:watch": "chokidar \"src/react/entries/**/*.{js,jsx}\" -c \"npm run build:react:each\"",
+    "lint": "eslint --ext .js,.jsx src",
+    "format": "prettier --write \"src/**/*.{js,jsx}\""
+  },
+  "lint-staged": {
+    "src/**/*.{js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ]
+  },
+  "husky": {
+    "hooks": {}
+  },
+  "keywords": [
+    "shopify",
+    "theme",
+    "tailwindcss",
+    "react"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "acorn-jsx": "^5.3.2",
+    "autoprefixer": "^10.4.17",
+    "chokidar-cli": "^3.0.0",
+    "eslint": "^8.45.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-react": "^7.32.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "postcss": "^8.4.33",
+    "prettier": "^2.8.8",
+    "tailwindcss": "^3.4.1",
+    "vite": "^5.0.11"
+  }
+}
