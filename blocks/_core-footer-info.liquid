@@ -1,0 +1,33 @@
+<div class="flex gap-2 flex-col w-full md:w-64 lg:w-[340px] shrink-0">
+  {%- if block.settings.title != blank -%}
+    <h2 class="!text-base text-white !mb-0">{{- block.settings.title -}}</h2>
+  {%- endif -%}
+  {%- content_for 'blocks' -%}
+  <div class="flex mt-4 gap-4 flex-col">
+    <h4 class="!text-base !pb-4 !mb-0 border-0 border-b-2 border-solid text-white border-default hidden md:!block">More Inspiration</h4>
+  {%- render 'social-media' -%}
+</div>
+
+{% schema %}
+{
+  "name": "Footer Info",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Sign up and get 15% off your first order"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer Info"
+    }
+  ]
+}
+{% endschema %}

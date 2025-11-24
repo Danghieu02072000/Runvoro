@@ -1,0 +1,20 @@
+{% doc %}
+  @description this is snippet is used to render accordion
+
+  @param {string} title - The title of the accordion.
+  @param {string} content - The content to be wrapped inside the accordion. 
+  @param {string} [class_title] - The content to be wrapped inside the accordion. 
+  @param {string} [class_content] - The content to be wrapped inside the accordion. 
+  @param {string} [class_summary] - The content to be wrapped inside the accordion. 
+  @param {string} [class_details] - The content to be wrapped inside the accordion. 
+{% enddoc %}
+
+<accordion-custom>
+  <details class="group {{ class_details }}">
+    <summary class="{{- class_summary -}}">
+      <p class="{{- class_title -}}">{{- title -}}</p>
+      {%- render 'core-icons', type: "chevron-down", class: "text-white size-5 group-open:-rotate-180 transition-transform duration-300" -%}
+    </summary>
+  <div class="{{- class_content -}}">{{- content -}}</div>
+  </details>
+</accordion-custom>

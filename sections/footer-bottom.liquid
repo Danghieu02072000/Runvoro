@@ -1,0 +1,26 @@
+<div class="bg-black flex-col md:flex-row px-8 py-4 lg:px-20 lg:py-6 flex items-center justify-between border-t border-solid border-[#eeeeee1a]">
+  <span class="text-white text-sm [&_a]:text-white">
+    &COPY;{{ 'today' | date: '%Y' | append: ' ' | append: shop.name | append: '.' | append: ' All Rights Reserved' }}
+  </span>
+  <div class="flex flex-wrap gap-4 items-center justify-center md:justify-end">
+    {%- for policy in shop.policies -%}
+      <a href="{{- policy.url -}}" class="font-medium text-white text-sm">
+        {{- policy.title -}}
+      </a>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:names.policies_and_links",
+  "tag": "div",
+  "class": "footer-utilities",
+  "presets": [
+    {
+      "name": "t:names.policies_and_links",
+      "category": "t:categories.footer"
+    }
+  ]
+}
+{% endschema %}

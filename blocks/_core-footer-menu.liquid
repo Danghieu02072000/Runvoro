@@ -1,0 +1,76 @@
+<div class="flex gap-2 flex-col md:flex-row grow md:max-w-[calc(100%_-_312px)] lg:max-w-[calc(100%_-_408px)]">
+  {%- for link in block.settings.menu.links -%}
+    <div class="w-full md:w-[calc(50%_-_4px)] hidden md:!block">
+      {%- capture title -%}{{- link.title -}}{%- endcapture -%}
+      {%- capture content -%}
+        <div class="flex flex-wrap gap-4">
+          <ul class="!pl-0 !my-0 w-[calc(50%_-_8px)]">
+            {%- for child_link in link.links -%}
+              {%- if forloop.index == 8 and link.links.size > 8 -%}
+                  </ul>
+                  <ul class="!pl-0 !my-0 w-[calc(50%_-_8px)]">
+              {%- endif -%}
+              {%- if forloop.index == 5 and link.links.size < 8 -%}
+                  </ul>
+                  <ul class="!pl-0 !my-0 w-[calc(50%_-_8px)]">
+              {%- endif -%}
+              <li class="py-1">
+                  <a class="text-white text-sm" href="{{- child_link.url -}}">{{ child_link.title }}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endcapture -%}
+      <div class="text-white !text-base !pb-4 !mb-4 border-0 border-b-2 !border-solid !border-white">{{- link.title -}}</div>
+        {%- if link.links.size > 0 -%}
+          <div class="flex flex-wrap gap-4">
+              <ul class="!pl-0 !my-0 w-[calc(50%_-_8px)] md:w-full xl:w-[calc(50%_-_8px)]">
+                {%- for child_link in link.links -%}
+                  {%- if forloop.index == 8 and link.links.size > 8 -%}
+                      </ul>
+                      <ul class="!pl-0 !my-0 w-[calc(50%_-_8px)] md:w-full xl:w-[calc(50%_-_8px)]">
+                  {%- endif -%}
+                  {%- if forloop.index == 5 and link.links.size < 8 -%}
+                      </ul>
+                      <ul class="!pl-0 !my-0 w-[calc(50%_-_8px)] md:w-full xl:w-[calc(50%_-_8px)]">
+                  {%- endif -%}
+                  <li class="py-1">
+                      <a class="text-white text-sm" href="{{- child_link.url -}}">{{ child_link.title }}</a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+          </div>
+        {%- endif -%}
+    </div>
+
+    <div class="md:hidden">
+      {%- render 'core-accordion', 
+        title: title, content: content, 
+        class_details: " w-full border-0 border-b border-solid border-[#eeeeee26]"
+        class_title: "text-white font-medium w-full block",
+        class_summary: "py-2.5",
+        class_content: "pb-3"
+      -%}
+    </div>
+  {%- endfor -%}
+
+</div>
+
+{% schema %}
+{
+  "name": "Footer Menu",
+  "tag": null,
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer Menu"
+    }
+  ]
+}
+{% endschema %}

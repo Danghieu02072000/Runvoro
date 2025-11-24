@@ -1,0 +1,22 @@
+{%- assign platforms = 'facebook, instagram, tiktok, pinterest, youtube, twitter, tumblr, snapchat, vimeo, linkedin'
+  | split: ', '
+-%}
+
+{%- if platforms.size > 0 -%}
+  <div class="flex justify-center gap-8 lg:justify-start">
+    {%- for platform in platforms -%}
+      {%- assign platform_url = shop.brand.metafields.social_links[platform].value -%}
+      {%- if platform_url != blank -%}
+        <a
+          target="_blank"
+          title="{{- platform -}}"
+          href="{{- platform_url -}}"
+          class="block size-5 md:size-6 text-white"
+        >
+          {%- render 'core-icons', type: platform, class: 'size-full text-white' -%}
+          <span class="sr-only">{{- platform -}}</span>
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endif -%}
