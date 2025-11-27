@@ -1,0 +1,32 @@
+{%- liquid
+  assign branch_logo = shop.brand.logo
+  assign alt = branch_logo | default: shop.name
+-%}
+  <a 
+    id="shopify-block-{{ block.id }}"
+    href="{{- routes.root_url -}}"
+    class="w-fit flex items-center"
+  >
+    {{- branch_logo 
+      | image_url: width: null, format: 'webp'
+      | image_tag: preload: true, srcset: null, width: branch_logo.width, alt: alt, class: 'w-auto max-w-none object-contain h-[60px]'
+    -}}
+  </a>
+{% schema %}
+{
+  "name": "Logo Header",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo",
+      "info": "Use the image defined in Settings > General > Branding > Logo"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Logo Header"
+    }
+  ]
+}
+{% endschema %}

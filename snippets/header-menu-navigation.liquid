@@ -1,0 +1,79 @@
+<script
+  type="module"
+  src="{{ 'menu-navigation.js' | asset_url }}"
+  fetchpriority="low"
+></script>
+
+{%- liquid
+  assign mod_menu = linklists[menu_handle]
+  assign class_item = "min-h-[60px] lg:min-h-[68px] text-white font-medium !px-5 !border-0 !bg-transparent !text-base"
+-%}
+
+{%- capture main_menu -%}
+  <div class="flex justify-center gap-0 items-center w-fit mx-auto z-10">
+    {%- for item in mod_menu.links -%}
+      {%- assign link_handle = item.title | handleize -%}
+      <div class="flex items-center justify-between">
+        {%- if item.links.size > 0 -%}
+          <button
+            type="button"
+            data-handle="{{- link_handle -}}"
+            class="{{ class_item }}"
+            data-dropdown
+            data-mega-menu-item
+            aria-expanded="false"
+          >
+            {{- item.title -}}
+          </button>
+        {%- else -%}
+          <a class="{{- class_item -}}" href="{{- item.url -}} data-mega-menu-item">
+            {{- item.title -}}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+{%- endcapture -%}
+
+{%- capture mega_menu_dropdown -%}
+  <div class="absolute top-[60px] left-0 overflow-hidden w-full z-3 background-white">
+    <div
+      data-mega-menu-dropdown
+      class="transition-all duration-500 ease-in-out bg-white"
+      style="height: 0px;"
+    >
+      {%- for item in mod_menu.links -%}
+        {%- assign item_handle = item.title | handleize -%}
+          <section
+            data-handle="{{- item_handle -}}"
+            data-mega-menu-dropdown-item
+            class="invisible absolute top-0 left-0 size-full opacity-0 transition-all duration-500 ease-in-out overflow-y-auto overflow-x-hidden [&.active]:visible [&.active]:opacity-100"
+          >
+            <div class="w-full flex gap-4 justify-between p-10">
+              <div class="flex flex-row w-full gap-2 ">
+                {%- for child_item in item.links -%}
+                  <div class="flex gap-0 flex-col w-[calc(100%/6-6px)]">
+                    <a href="{{- child_item.url -}}" class="text-[#222222] font-semibold !text-base !pb-2.5 !mb-1.5 border-0 border-b-2 !border-solid !border-black">
+                      {{- child_item.title -}}
+                    </a>
+                    <ul data-devel="3" role="menu" class="!pl-0 !my-0">
+                      {% for grandchild_item in child_item.links %}
+                        <li role="none" class="!list-none !py-0.5 text-[#545454]">
+                          <a href="{{- grandchild_item.url -}}">{{- grandchild_item.title -}}</a>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+          </section>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endcapture -%}
+
+<menu-navigation class="w-full items-center min-h-[60px] bg-[#222222] hidden lg:!flex">
+  {{ main_menu }}
+  {{ mega_menu_dropdown }}
+</menu-navigation>

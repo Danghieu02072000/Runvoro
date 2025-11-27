@@ -1,0 +1,42 @@
+{%- liquid
+  assign class_segment = ''
+-%}
+
+<div
+  {{ block.shopify_attributes }}
+  id="shopify-block-{{ block.id }}"
+  class="grid-item-{{ block.settings.segment_type }} {{ class_segment }}"
+>
+  {%- content_for 'blocks' -%}
+</div>
+
+{% schema %}
+{
+  "name": "Segment",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "segment_type",
+      "label": "Desktop Segment Type",
+      "info": "Used to position elements responsively. Set to the primary use of the segment on desktop",
+      "options": [
+        { "value": "logo", "label": "Logo" },
+        { "value": "menu", "label": "Menu" },
+        { "value": "icons", "label": "Icons" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header-menu-plain"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Segment",
+      "category": "Header"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,45 @@
+{%- render 'header-menu-navigation', menu_handle: block.settings.link_list, menu_banner: block.settings.menu_banner -%}
+
+{%- render 'header-menu-slideout', menu_handle:  block.settings.link_list, menu_banner: block.settings.menu_banner -%}
+
+{% schema %}
+{
+  "name": "Simple Menu",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Unified Navigation",
+      "info": "Single HTML structure that adapts to desktop (megamenu) and mobile (slideout) with responsive Tailwind classes. Clean approach without details/summary complexity."
+    },
+    {
+      "type": "header",
+      "content": "Main Settings"
+    },
+    {
+      "type": "link_list",
+      "id": "link_list",
+      "label": "Navigation Menu",
+      "info": "Choose your main navigation menu. Supports up to 3 levels deep."
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "type": "link_list",
+      "id": "secondary_menu",
+      "label": "Secondary Menu",
+      "info": "Choose your secondary navigation menu"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Unified Navigation",
+      "category": "Header",
+      "settings": {
+        "link_list": "main-menu"
+      }
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,108 @@
+<div class="flex gap-0">
+  <div class="p-2.5 items-center hidden lg:flex">
+    {%- render 'core-icons', type: "search", class: "w-6 text-white" -%}
+  </div>
+  <div class="p-2.5 flex items-center">
+    {%- render 'core-icons', type: "icon-person", class: "w-6 text-white" -%}
+  </div>
+  <div class="p-2.5 flex items-center">
+    {%- render 'core-icons', type: "cart", class: "w-6 text-white" -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header Icon",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon_type",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "search",
+          "label": "Search"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "account",
+          "label": "Account"
+        },
+        {
+          "value": "wishlist",
+          "label": "Wishlist"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "checkbox",
+      "id": "display_text",
+      "label": "Display text",
+      "info": "If checked, text will be rendered instead of the icon. Text can be changed via translations.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "search_open_by_default",
+      "label": "Search open by default",
+      "info": "If checked, the entire search bar will be visible at all times",
+      "default": false,
+      "visible_if": "{{ block.settings.icon_type == 'search' }}"
+    },
+    {
+      "type": "url",
+      "id": "wishlist_link",
+      "label": "Wishlist Page URL",
+      "info": "If left blank, the icon will not display.",
+      "visible_if": "{{ block.settings.icon_type == 'wishlist' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "Hide on mobile",
+      "info": "If checked, icon will be hidden on mobile",
+      "default": false,
+      "visible_if": "{{ block.settings.icon_type == 'account' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "link_to_cart_page",
+      "label": "Link to cart page",
+      "info": "If checked, skips minicart and links straight to cart page",
+      "default": false,
+      "visible_if": "{{ block.settings.icon_type == 'cart' }}"
+    },
+
+    {
+      "type": "checkbox",
+      "id": "cart_display_dot",
+      "label": "Display cart dot",
+      "info": "If checked, displays a dot if there are items in the cart",
+      "default": false,
+      "visible_if": "{{ false and block.settings.icon_type == 'cart' and block.settings.cart_display_count == false }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "cart_display_count",
+      "label": "Display cart count",
+      "info": "If checked, displays the number of items in the cart",
+      "default": false,
+      "visible_if": "{{ block.settings.icon_type == 'cart' and block.settings.cart_display_dot == false }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header Icon"
+    }
+  ]
+}
+{% endschema %}

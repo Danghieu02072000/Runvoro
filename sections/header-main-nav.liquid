@@ -1,0 +1,50 @@
+
+<nav id="header-main-nav" class="relative min-h-[60px] lg:min-h-[68px] w-full px-10 flex bg-[#181818] justify-between">
+  <div class="flex items-center lg:hidden">
+    {%- content_for 'block', type: 'header-hamburger', id: 'header-hamburger' -%}
+    <div class="p-2.5 flex items-center">
+    {%- render 'core-icons', type: "search", class: "w-6 text-white" -%}
+    </div>
+  </div>
+  <div class="flex gap-7">
+      {%- content_for 'block', type: 'header-logo', id: 'header-logo' -%}
+      {%- content_for 'block', type: 'header-segment', id: 'header-segment' -%}
+  </div>
+  <div class="flex ">
+    {%- content_for 'blocks' -%}
+  </div>
+</nav>
+{% schema %}
+{
+  "name": "Main Nav",
+  "class": "w-full",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Menu"
+    },
+    {
+      "type": "link_list",
+      "id": "main_menu",
+      "label": "Main Menu"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header-logo"
+    },
+    {
+      "type": "header-segment"
+    },
+    {
+      "type": "header-icon"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Main Nav",
+      "category": "Header"
+    }
+  ]
+}
+{% endschema %}
