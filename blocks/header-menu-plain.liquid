@@ -1,6 +1,13 @@
-{%- render 'header-menu-navigation', menu_handle: block.settings.link_list, menu_banner: block.settings.menu_banner -%}
+{%- render 'header-menu-navigation',
+  menu_handle: block.settings.link_list, 
+  menu_banner: block.settings.menu_banner
+-%}
 
-{%- render 'header-menu-slideout', menu_handle:  block.settings.link_list, menu_banner: block.settings.menu_banner -%}
+{%- render 'header-menu-slideout', 
+  menu_handle:  block.settings.link_list, 
+  menu_banner: block.settings.menu_banner,
+  short_menu: block.settings.short_menu
+-%}
 
 {% schema %}
 {
@@ -27,10 +34,15 @@
     },
     {
       "type": "link_list",
-      "id": "secondary_menu",
-      "label": "Secondary Menu",
-      "info": "Choose your secondary navigation menu"
-    }
+      "id": "short_menu",
+      "label": "Short menu"
+    },
+    {
+      "type": "metaobject_list",
+      "id": "menu_banner",
+      "label": "Navigation Banner",
+      "metaobject_type": "footer_menu"
+    },
   ],
   "presets": [
     {

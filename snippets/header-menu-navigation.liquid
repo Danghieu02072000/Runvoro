@@ -6,7 +6,7 @@
 
 {%- liquid
   assign mod_menu = linklists[menu_handle]
-  assign class_item = "min-h-[60px] lg:min-h-[68px] text-white font-medium !px-5 !border-0 !bg-transparent !text-base"
+  assign class_item = "min-h-[60px] lg:min-h-[68px] text-white font-medium font-sans !px-5 !border-0 !bg-transparent !text-base"
 -%}
 
 {%- capture main_menu -%}
@@ -36,7 +36,7 @@
 {%- endcapture -%}
 
 {%- capture mega_menu_dropdown -%}
-  <div class="absolute top-[60px] left-0 overflow-hidden w-full z-3 background-white">
+  <div class="absolute top-[68px] left-0 overflow-hidden w-full z-3 background-white">
     <div
       data-mega-menu-dropdown
       class="transition-all duration-500 ease-in-out bg-white"
@@ -49,22 +49,72 @@
             data-mega-menu-dropdown-item
             class="invisible absolute top-0 left-0 size-full opacity-0 transition-all duration-500 ease-in-out overflow-y-auto overflow-x-hidden [&.active]:visible [&.active]:opacity-100"
           >
+            {%- liquid
+              assign menu_mega = nil
+              assign banner_cta_text_1 = nil
+              assign banner_cta_url_1 = nil
+              assign banner_cta_text_2 = nil
+              assign banner_cta_url_2 = nil
+              assign item_class = 'flex gap-0 flex-col w-[calc(100%/6-7px)]'
+
+              if menu_banner
+                for banner in menu_banner
+                  assign banner_heading = banner.heading.value | handleize
+                  if banner_heading == item_handle
+                    assign menu_mega = banner.menu_mega.value
+                    assign banner_image_1 = banner.image_1.value
+                    assign banner_cta_text_1 = banner.cta_text_1.value
+                    assign banner_cta_url_1 = banner.cta_url_1.value
+                    assign banner_image_2 = banner.image_2.value
+                    assign banner_cta_text_2 = banner.cta_text_2.value
+                    assign banner_cta_url_2 = banner.cta_url_2.value
+                  endif
+                endfor
+              endif
+            -%}
             <div class="w-full flex gap-4 justify-between p-10">
-              <div class="flex flex-row w-full gap-2 ">
-                {%- for child_item in item.links -%}
-                  <div class="flex gap-0 flex-col w-[calc(100%/6-6px)]">
-                    <a href="{{- child_item.url -}}" class="text-[#222222] font-semibold !text-base !pb-2.5 !mb-1.5 border-0 border-b-2 !border-solid !border-black">
-                      {{- child_item.title -}}
-                    </a>
-                    <ul data-devel="3" role="menu" class="!pl-0 !my-0">
-                      {% for grandchild_item in child_item.links %}
-                        <li role="none" class="!list-none !py-0.5 text-[#545454]">
-                          <a href="{{- grandchild_item.url -}}">{{- grandchild_item.title -}}</a>
-                        </li>
-                      {% endfor %}
+              <div class="flex flex-row w-full gap-2 max-w-[1360px] mx-auto">
+                {%- if menu_mega != blank -%}
+                    {%- assign item_class = 'flex gap-0 flex-col w-[calc(100%/4-6px)]' -%}
+                  <div class="w-1/6">
+                    <ul class="list-none pl-0">
+                      {% for menu in menu_mega %}
+                        <li class="first:text-[#ba2026]"><a class="text-base text-inherit font-semibold py-[2px]" href="{{- menu.url -}}">{{- menu.text -}}</a></li>
+                      {%- endfor -%}
                     </ul>
                   </div>
-                {%- endfor -%}
+                {%- endif -%}
+                <div class="flex flex-wrap gap-2 {% if menu_mega != blank %}w-[66%]{% else %}w-full{% endif %}">
+                  {%- for child_item in item.links -%}
+                    <div class="{{- item_class -}}">
+                      <a href="{{- child_item.url -}}" class="text-[#222222] font-semibold !text-base !pb-2.5 !mb-1.5 border-0 border-b-2 !border-solid !border-black">
+                        {{- child_item.title -}}
+                      </a>
+                      <ul data-devel="3" role="menu" class="!pl-0 !my-0">
+                        {% for grandchild_item in child_item.links %}
+                          <li role="none" class="!list-none !py-0.5 text-[#545454]">
+                            <a href="{{- grandchild_item.url -}}">{{- grandchild_item.title -}}</a>
+                          </li>
+                        {% endfor %}
+                      </ul>
+                    </div>
+                  {%- endfor -%}
+                </div>
+                {%- if banner_cta_text_1 != blank or banner_cta_text_2 != blank -%}
+                  <div class="w-1/6 flex">
+                    <div class="border border-solid border-black h-fit">
+                      {% render 'image',
+                        image: banner_image_1,
+                        class: 'header-logo__image',
+                        height: banner_image_1.logo_height,
+                        text_fallback: shop.name,
+                      %}
+                      {%- if banner_cta_text_1 != blank and banner_cta_url_1 != blank -%}
+                        <a href="{{- banner_cta_url_1 -}}">{{- banner_cta_text_1 -}}</a>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                {%- endif -%}
               </div>
             </div>
           </section>
@@ -73,7 +123,7 @@
   </div>
 {%- endcapture -%}
 
-<menu-navigation class="w-full items-center min-h-[60px] bg-[#222222] hidden lg:!flex">
+<menu-navigation class="w-full items-center min-h-[60px] bg-[#181818] hidden xl:!flex">
   {{ main_menu }}
   {{ mega_menu_dropdown }}
 </menu-navigation>

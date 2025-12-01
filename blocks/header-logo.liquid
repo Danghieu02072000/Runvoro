@@ -1,15 +1,19 @@
 {%- liquid
-  assign branch_logo = shop.brand.logo
-  assign alt = branch_logo | default: shop.name
+  assign logo = block.settings.logo
+  assign logo_2 = block.settings.logo_2
 -%}
   <a 
     id="shopify-block-{{ block.id }}"
     href="{{- routes.root_url -}}"
     class="w-fit flex items-center"
   >
-    {{- branch_logo 
+    {{- logo 
       | image_url: width: null, format: 'webp'
-      | image_tag: preload: true, srcset: null, width: branch_logo.width, alt: alt, class: 'w-auto max-w-none object-contain h-[60px]'
+      | image_tag: preload: true, srcset: null, width: logo.width, alt: logo.alt, class: 'w-auto max-w-none object-contain h-[60px] [.active_&]:hidden'
+    -}}
+    {{- logo_2 
+      | image_url: width: null, format: 'webp'
+      | image_tag: preload: true, srcset: null, width: logo_2.width, alt: logo_2.alt, class: 'w-auto max-w-none object-contain h-[60px] hidden [.active_&]:!block'
     -}}
   </a>
 {% schema %}
@@ -18,9 +22,14 @@
   "tag": null,
   "settings": [
     {
-      "type": "header",
-      "content": "Logo",
-      "info": "Use the image defined in Settings > General > Branding > Logo"
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo White"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_2",
+      "label": "Logo Black"
     }
   ],
   "presets": [

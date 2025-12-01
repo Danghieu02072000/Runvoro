@@ -24,6 +24,7 @@
     {%- render 'stylesheets' -%}
     {%- render 'fonts' -%}
     {%- render 'scripts' -%}
+    {%- render 'custom-fonts' -%}
     {%- render 'theme-styles-variables' -%}
     {%- render 'color-schemes' -%}
 
@@ -36,7 +37,7 @@
 
   <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
     {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
-    <div id="header-group">
+    <div id="header-group" class="sticky -top-12 lg:-top-10 z-50 transition-all duration-300 ease-linear [&.active]:!top-0">
       {% sections 'header-group' %}
     </div>
 

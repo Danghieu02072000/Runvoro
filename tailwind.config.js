@@ -21,6 +21,9 @@ module.exports = {
       '2xl': '1440px',
       '3xl': '1536px'
     },
+    fontFamily: {
+      sans: 'Helvetica Neue LT Pro, sans-serif',
+    },
     fontSize: {
       '5xl': ['48px', { lineHeight: '54px', letterSpacing: '2.4px' }],
       '4xl': ['36px', { lineHeight: '42px', letterSpacing: '1.8px' }],

@@ -6,3 +6,10 @@
 @layer utilities {
   /* Ví dụ: custom utilities nếu cần */
 }
+
+
+@layer base {
+  body {
+    @apply !font-sans;
+  }
+}
