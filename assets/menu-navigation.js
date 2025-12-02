@@ -23,26 +23,34 @@ class MenuNavigation extends HTMLElement{
     this.menuItems.forEach((item) => {
       item.addEventListener('mouseenter', () => {
         this.attachMenuItem(item)
+        this.classList.add('active')
       })
+
       item.addEventListener('mouseleave', () => {
         this.resetDropdown()
+        this.classList.remove('active')
       })
     })
 
     this.menuDropdownItems.forEach((item) => {
       item.addEventListener('mouseenter', () => {
         this.attachDropdownItems(item)
+        this.classList.add('active')
       })
       item.addEventListener('mouseleave', () => {
         this.resetDropdown()
+        this.classList.remove('active')
       })
     })
   }
 
   attachDropdownItems(item) {
     item.classList.add('active')
+    const menuActive = this.menuItems.find((menuItem) => {
+      return item.dataset.handle === menuItem.dataset.handle
+    })
+    menuActive?.classList.add(selectors.DATA_ATTRIBUTE_ACTIVE)
     requestAnimationFrame(() => {
-        console.log(item.firstElementChild.scrollHeight)
         this.menuDropdown.style.height = `${item.firstElementChild.scrollHeight}px`
     })
   }
@@ -52,11 +60,16 @@ class MenuNavigation extends HTMLElement{
     this.menuDropdownItems.forEach(item => {
       item.classList.remove('active')
     })
+
+    this.menuItems.forEach(item => {
+      item.classList.remove(selectors.DATA_ATTRIBUTE_ACTIVE)
+    })
   }
 
   attachMenuItem(item) {
     const menuItemHandle = item.dataset.handle
     const menuDropdownItems = this.menuDropdownItems
+    item.classList.add(selectors.DATA_ATTRIBUTE_ACTIVE)
     const dropdownActive = menuDropdownItems.find(dropdownItem => dropdownItem?.dataset.handle === menuItemHandle )
     menuDropdownItems.forEach(item => {
       item.classList.remove('active')

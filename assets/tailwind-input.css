@@ -1,15 +1,8 @@
+
+@import '../assets/style/typography.css';
+@import '../assets/style/variables.css';
+@import '../assets/style/button.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* Custom Tailwind utilities có thể được thêm vào đây */
-@layer utilities {
-  /* Ví dụ: custom utilities nếu cần */
-}
-
-
-@layer base {
-  body {
-    @apply !font-sans;
-  }
-}

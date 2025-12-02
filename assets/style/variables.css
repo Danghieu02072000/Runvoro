@@ -1,0 +1,13 @@
+@layer components {
+  body {
+    @apply text-base font-normal font-sans;
+  }
+
+  .link {
+    @apply cursor-pointer text-link text-neutral-700 underline decoration-inherit transition-colors hover:text-primary-500 focus:!outline-2 focus:!outline-offset-4 focus:!outline-primary-500;
+  }
+
+  .link_footer {
+    @apply text-link text-primary-700 hover:text-white no-underline;
+  }
+}

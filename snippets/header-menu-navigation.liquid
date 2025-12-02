@@ -6,7 +6,7 @@
 
 {%- liquid
   assign mod_menu = linklists[menu_handle]
-  assign class_item = "min-h-[60px] lg:min-h-[68px] text-white font-medium font-sans !px-5 !border-0 !bg-transparent !text-base"
+  assign class_item = "min-h-[60px] !bg-transparent border-0 lg:min-h-[68px] !px-5 [&.data-active>span]:!opacity-100 [&.data-active>span]:before:h-0.5"
 -%}
 
 {%- capture main_menu -%}
@@ -23,7 +23,9 @@
             data-mega-menu-item
             aria-expanded="false"
           >
-            {{- item.title -}}
+            <span class="relative text-white block font-medium !border-0 [.active_&]:opacity-40 !text-base before:absolute before:-bottom-0.5 before:w-full before:h-0 before:left-0 before:content-[''] before:bg-secondary-500">
+              {{- item.title -}}
+            </span>
           </button>
         {%- else -%}
           <a class="{{- class_item -}}" href="{{- item.url -}} data-mega-menu-item">
@@ -79,7 +81,7 @@
                   <div class="w-1/6">
                     <ul class="list-none pl-0">
                       {% for menu in menu_mega %}
-                        <li class="first:text-[#ba2026]"><a class="text-base text-inherit font-semibold py-[2px]" href="{{- menu.url -}}">{{- menu.text -}}</a></li>
+                        <li class="first:text-[#ba2026]"><a class="text-base block text-inherit font-medium py-[2px]" href="{{- menu.url -}}">{{- menu.text -}}</a></li>
                       {%- endfor -%}
                     </ul>
                   </div>
@@ -87,13 +89,13 @@
                 <div class="flex flex-wrap gap-2 {% if menu_mega != blank %}w-[66%]{% else %}w-full{% endif %}">
                   {%- for child_item in item.links -%}
                     <div class="{{- item_class -}}">
-                      <a href="{{- child_item.url -}}" class="text-[#222222] font-semibold !text-base !pb-2.5 !mb-1.5 border-0 border-b-2 !border-solid !border-black">
+                      <a href="{{- child_item.url -}}" class="!text-primary-800 hover:!text-secondary-500 font-semibold !text-base !pb-2.5 !mb-1.5 border-0 border-b-2 !border-solid !border-black">
                         {{- child_item.title -}}
                       </a>
                       <ul data-devel="3" role="menu" class="!pl-0 !my-0">
                         {% for grandchild_item in child_item.links %}
-                          <li role="none" class="!list-none !py-0.5 text-[#545454]">
-                            <a href="{{- grandchild_item.url -}}">{{- grandchild_item.title -}}</a>
+                          <li role="none" class="list-none !py-0.5">
+                            <a class="text-primary-500 hover:text-primary-900" href="{{- grandchild_item.url -}}">{{- grandchild_item.title -}}</a>
                           </li>
                         {% endfor %}
                       </ul>

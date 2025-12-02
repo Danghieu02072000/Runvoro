@@ -1,0 +1,9 @@
+@layer components {
+  .button {
+    @apply relative flex text-base items-center justify-center overflow-hidden min-h-[42px] py-2 px-4;
+  }
+
+  .button-primary {
+    @apply button bg-primary-900 no-underline text-white hover:text-white;
+  }
+}
