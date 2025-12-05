@@ -1,4 +1,4 @@
-import { r as reactExports } from "./client.js";
+import { r as reactExports } from "./index.js";
 var jsxRuntime = { exports: {} };
 var reactJsxRuntime_production_min = {};
 /**

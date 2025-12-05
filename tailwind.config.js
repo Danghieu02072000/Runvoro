@@ -144,7 +144,7 @@ module.exports = {
         overlay: 'linear-gradient(180deg, rgba(0, 0, 0, 0.00) 75%, rgba(0, 0, 0, 0.30) 100%)'
       },
       borderColor: {
-        default: '#FFFFFF',
+        default: '#eee',
         focus: '#B19151',
         error: '#EA2121'
       },

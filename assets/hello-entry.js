@@ -1,4 +1,5 @@
 import { j as jsxRuntimeExports } from "./jsx-runtime.js";
+import "./index.js";
 import { c as createRoot } from "./client.js";
 function Hello() {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-4 text-white rounded-lg bg-black shadow-lg", children: [

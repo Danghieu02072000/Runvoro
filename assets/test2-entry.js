@@ -1,4 +1,5 @@
-import { c as createRoot, R as React } from "./client.js";
+import { R as React } from "./index.js";
+import { c as createRoot } from "./client.js";
 const Test2 = ({ message = "Xin chào từ React trong .js!" }) => {
   return React.createElement(
     "div",

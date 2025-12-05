@@ -1,41 +1,56 @@
-{%- liquid
-  assign class_segment = ''
+{%- render 'header-menu-navigation',
+  menu_handle: block.settings.link_list, 
+  menu_banner: block.settings.menu_banner
 -%}
 
-<div
-  {{ block.shopify_attributes }}
-  id="shopify-block-{{ block.id }}"
-  class="grid-item-{{ block.settings.segment_type }} {{ class_segment }}"
->
-  {%- content_for 'blocks' -%}
-</div>
+{%- render 'header-menu-slideout', 
+  menu_handle:  block.settings.link_list, 
+  menu_banner: block.settings.menu_banner,
+  short_menu: block.settings.short_menu
+-%}
 
 {% schema %}
 {
-  "name": "Segment",
-  "tag": null,
+  "name": "Header Menu",
   "settings": [
     {
-      "type": "select",
-      "id": "segment_type",
-      "label": "Desktop Segment Type",
-      "info": "Used to position elements responsively. Set to the primary use of the segment on desktop",
-      "options": [
-        { "value": "logo", "label": "Logo" },
-        { "value": "menu", "label": "Menu" },
-        { "value": "icons", "label": "Icons" }
-      ]
-    }
-  ],
-  "blocks": [
+      "type": "header",
+      "content": "Unified Navigation",
+      "info": "Single HTML structure that adapts to desktop (megamenu) and mobile (slideout) with responsive Tailwind classes. Clean approach without details/summary complexity."
+    },
     {
-      "type": "header-menu-plain"
-    }
+      "type": "header",
+      "content": "Main Settings"
+    },
+    {
+      "type": "link_list",
+      "id": "link_list",
+      "label": "Navigation Menu",
+      "info": "Choose your main navigation menu. Supports up to 3 levels deep."
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "type": "link_list",
+      "id": "short_menu",
+      "label": "Short menu"
+    },
+    {
+      "type": "metaobject_list",
+      "id": "menu_banner",
+      "label": "Navigation Banner",
+      "metaobject_type": "footer_menu"
+    },
   ],
   "presets": [
     {
-      "name": "Segment",
-      "category": "Header"
+      "name": "Header Menu",
+      "category": "Header",
+      "settings": {
+        "link_list": "main-menu"
+      }
     }
   ]
 }
